@@ -198,3 +198,16 @@ class TestAccountService(TestCase):
             'phone_number': '123123',
         })
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_delete(self):
+        """It should delete an existent account"""
+        accounts = self._create_accounts(10)
+        account = accounts[0]
+        response = self.client.delete(f'{BASE_URL}/{account.id}')
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertIsNone(Account.find(account.id))
+
+    def test_delete_not_found(self):
+        """It should return 404 on delete for inexistent account"""
+        response = self.client.delete(f'{BASE_URL}/1')
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)

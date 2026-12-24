@@ -164,3 +164,37 @@ class TestAccountService(TestCase):
         response = self.client.get(f'{BASE_URL}/1')
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
         
+    def test_update_ok(self):
+        """It should update an existent account"""
+        accounts = self._create_accounts(1)
+        account = accounts[0]
+        update = {
+            'name': 'A',
+            'email': 'a@b.com',
+            'address': 'Av. X of Y',
+            'phone_number': '123123',
+        }
+        response = self.client.put(f'{BASE_URL}/{account.id}', json=update)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        updated = response.get_json()
+        self.assertEqual(updated['id'], account.id)
+        self.assertEqual(updated["name"], update['name'])
+        self.assertEqual(updated["email"], update['email'])
+        self.assertEqual(updated["address"], update['address'])
+        self.assertEqual(updated["phone_number"], update['phone_number'])
+        self.assertEqual(updated["date_joined"], str(account.date_joined))
+        updated_account = Account.find(account.id)
+        self.assertEqual(updated_account.name, update['name'])
+        self.assertEqual(updated_account.email, update['email'])
+        self.assertEqual(updated_account.address, update['address'])
+        self.assertEqual(updated_account.phone_number, update['phone_number'])
+    
+    def test_update_not_found(self):
+        """It should return 404 on inexistent accounts"""
+        response = self.client.put(f'{BASE_URL}/1', json={
+            'name': 'A',
+            'email': 'a@b.com',
+            'address': 'Av. X of Y',
+            'phone_number': '123123',
+        })
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)

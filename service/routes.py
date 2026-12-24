@@ -80,8 +80,18 @@ def read_account(id):
 ######################################################################
 # UPDATE AN EXISTING ACCOUNT
 ######################################################################
-
-# ... place you code here to UPDATE an account ...
+@app.route("/accounts/<int:id>", methods=["PUT"])
+def update_account(id):
+    account = Account.find(id)
+    if account is None:
+        return make_response(jsonify(None), status.HTTP_404_NOT_FOUND)
+    data = request.get_json()
+    account.name = data['name']
+    account.email = data['email']
+    account.address = data['address']
+    account.phone_number = data['phone_number']
+    account.update()
+    return make_response(jsonify(account.serialize()), status.HTTP_200_OK)
 
 
 ######################################################################

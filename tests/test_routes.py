@@ -123,4 +123,26 @@ class TestAccountService(TestCase):
         )
         self.assertEqual(response.status_code, status.HTTP_415_UNSUPPORTED_MEDIA_TYPE)
 
-    # ADD YOUR TEST CASES HERE ...
+    def test_list_all(self):
+        """It should list all accounts"""
+        accounts = self._create_accounts(10)
+        response = self.client.get(BASE_URL)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        all_accounts = response.get_json()
+        self.assertEqual(len(all_accounts), len(accounts))
+        for i in range(len(accounts)):
+            self.assertEqual(all_accounts[i]["id"], accounts[i].id)
+            self.assertEqual(all_accounts[i]["name"], accounts[i].name)
+            self.assertEqual(all_accounts[i]["email"], accounts[i].email)
+            self.assertEqual(all_accounts[i]["address"], accounts[i].address)
+            self.assertEqual(all_accounts[i]["phone_number"], accounts[i].phone_number)
+            self.assertEqual(all_accounts[i]["date_joined"], str(accounts[i].date_joined))
+    
+    def test_list_empty(self):
+        """It should return 200 not 404 on zero accounts"""
+        response = self.client.get(BASE_URL)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        all_accounts = response.get_json()
+        self.assertEqual(len(all_accounts), 0)
+
+

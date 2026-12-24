@@ -69,8 +69,12 @@ def list_all_accounts():
 ######################################################################
 # READ AN ACCOUNT
 ######################################################################
-
-# ... place you code here to READ an account ...
+@app.route("/accounts/<int:id>", methods=["GET"])
+def read_account(id):
+    account = Account.find(id)
+    if account is None:
+        return make_response(jsonify(None), status.HTTP_404_NOT_FOUND)
+    return make_response(jsonify(account.serialize()), status.HTTP_200_OK)
 
 
 ######################################################################

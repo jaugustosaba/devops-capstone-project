@@ -60,9 +60,11 @@ def create_accounts():
 ######################################################################
 # LIST ALL ACCOUNTS
 ######################################################################
-
-# ... place you code here to LIST accounts ...
-
+@app.route("/accounts", methods=["GET"])
+def list_all_accounts():
+    accounts = Account.all()
+    data = [account.serialize() for account in accounts]
+    return make_response(jsonify(data), status.HTTP_200_OK)
 
 ######################################################################
 # READ AN ACCOUNT

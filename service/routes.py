@@ -57,6 +57,7 @@ def create_accounts():
         jsonify(message), status.HTTP_201_CREATED, {"Location": location_url}
     )
 
+
 ######################################################################
 # LIST ALL ACCOUNTS
 ######################################################################
@@ -65,6 +66,7 @@ def list_all_accounts():
     accounts = Account.all()
     data = [account.serialize() for account in accounts]
     return make_response(jsonify(data), status.HTTP_200_OK)
+
 
 ######################################################################
 # READ AN ACCOUNT
